@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07060a;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.86);
+  --muted: rgba(255, 255, 255, 0.66);
+  --gold: #d4af37;
+  --purple: #a855f7;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(168, 85, 247, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 85% 20%, rgba(212, 175, 55, 0.16), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  overflow: hidden; /* scroll deshabilitado */
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px);
+}
+
+.shadow-soft {
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.gradient-gold {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 1), rgba(255, 255, 255, 0.82), rgba(168, 85, 247, 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-mark {
+  height: 64px;
+  width: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 16px 35px rgba(0, 0, 0, 0.55));
+  /* Recorte visual del padding/transparencia del PNG */
+  clip-path: inset(16% 6% 16% 6% round 12px);
+  transform: translateZ(0) scale(1.12);
+}
+
+@media (max-width: 768px) {
+  .logo-mark {
+    height: 48px;
+    clip-path: inset(18% 7% 18% 7% round 12px);
+  }
+}
+
+.img-local {
+  width: 100%;
+  height: clamp(360px, 62vh, 720px);
+  object-fit: contain; /* se ve completa (sin recortar) */
+  border-radius: 24px;
+  background: transparent;
+  display: block;
+  max-width: 100%;
+  outline: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Para recortes tipo "cutout" (PNG) sin “panel” alrededor */
+.img-portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(420px, 72vh, 780px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 28px;
+  background: transparent;
+  outline: none;
+}
+
+/* Imagen “limpia” (sin panel) centrada */
+.img-centered {
+  width: auto;
+  max-width: min(92vw, 720px);
+  max-height: clamp(320px, 60vh, 640px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 28px;
+  background: transparent;
+  outline: none;
+}
+
