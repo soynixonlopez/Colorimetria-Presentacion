@@ -198,7 +198,9 @@ function SlideBody({ slide }: { slide: SlideContent }) {
                   </div>
                 </div>
                 <a
-                  href="#"
+                  href="https://www.carmengestilista.com/ebook-colorimetria-capilar"
+                  target="_blank"
+                  rel="noreferrer"
                   className="shadow-soft inline-flex items-center justify-center rounded-2xl bg-yellow-300 px-6 py-5 text-base md:text-lg font-extrabold text-black transition hover:-translate-y-0.5 hover:bg-yellow-200"
                 >
                   👉 {slide.price.cta}
